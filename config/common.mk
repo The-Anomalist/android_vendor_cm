@@ -28,7 +28,16 @@ endif
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 # Enable ADB authentication
+# Require ADB authentication except on the degaswifi bring-up build.
+ifeq ($(TARGET_PRODUCT),aosp_degaswifi)
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+ADDITIONAL_DEFAULT_PROPERTIES += ro.adb.secure=0
+else
 ADDITIONAL_DEFAULT_PROPERTIES += ro.adb.secure=1
+endif
+else
+ADDITIONAL_DEFAULT_PROPERTIES += ro.adb.secure=1
+endif
 endif
 
 # Backup Tool

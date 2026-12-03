@@ -118,6 +118,10 @@ TARGET_PREBUILT_INT_KERNEL := $(KERNEL_OUT)/arch/$(KERNEL_ARCH)/boot/$(TARGET_PR
 
 # Clear this first to prevent accidental poisoning from env
 MAKE_FLAGS :=
+ifneq ($(strip $(TARGET_DEGAS_GALCORE_VERSION)),)
+MAKE_FLAGS += BOARD_GFX_DRIVER_VERSION=$(TARGET_DEGAS_GALCORE_VERSION)
+endif
+
 
 ifeq ($(KERNEL_ARCH),arm)
   # Avoid "Unknown symbol _GLOBAL_OFFSET_TABLE_" errors
